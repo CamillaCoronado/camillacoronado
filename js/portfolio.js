@@ -190,15 +190,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		});
 	});
 	
-	// the moon drifts up and fades as a project scrolls, so it never sits behind the text
-	const workContent = document.querySelector('.content');
-	const workMoon = document.querySelector('.moon');
-	workContent.addEventListener('scroll', () => {
-		const y = workContent.scrollTop;
-		workMoon.style.translate = `0 ${-y}px`;
-		workMoon.style.opacity = Math.max(0, 1 - y / 80);
-	});
-	
 	// default state
 	showHome();
     document.querySelector('.sun').classList.add('risen');
