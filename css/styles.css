@@ -902,9 +902,10 @@ h1.work,
 	flex-basis: auto;
 }
 
-/* two figures that stay side by side when a row wraps on phones */
-.img-pair {
-	display: contents;
+/* a narrower row, sized so two tall images match the height of the row above */
+.img-row.small {
+	width: 39%;
+	margin: 0 auto;
 }
 
 .portfolio-imgs.rows img {
@@ -923,17 +924,15 @@ h1.work,
 	}
 
 	.img-row,
-	.img-pair,
 	.img-stack {
 		gap: 12px;
 	}
 
-	.img-pair {
-		display: flex;
+	.img-row.small {
+		width: 100%;
 	}
 
 	.portfolio-imgs.rows figure.lead,
-	.img-pair,
 	.img-stack {
 		flex-basis: 100%;
 	}
