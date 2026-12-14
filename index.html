@@ -55,9 +55,6 @@
 						<h1 class= "home">Hi there.</h1>
 						<h1 class= "home">I'm Camilla</h1>
 					</div>
-					<div class="role-text home">
-						<h2 class="home">Front End Developer</h2>
-					</div>
 				</div>
 				
 
@@ -107,7 +104,6 @@
 					</a>
 				</div>
 			</div>
-				<h2 class="mobile-h2">Front End Developer<br>& Designer</h2>
 		</div>
 			</div>
 
@@ -125,12 +121,16 @@
 
 			<div class="about-content">
 				<h2>Me</h2>
-				<p>I've been a front end developer for over 10 years with expertise in SVG animation, fully responsive design, cross-browser compatibility, and accessibility. I have a serious love for all things CSS. I'm extremely passionate about all my work. I want to make everything better.</p>
+				<p>I'm a designer and front end developer with expertise in branding, print, interface design, SVG animation, fully responsive design, cross-browser compatibility, and accessibility. I've been building websites for over 10 years and have a serious love for all things CSS. I'm extremely passionate about all my work. I want to make everything better.</p>
 			</div>
 
 			<div class="skills-section">
 			<h2>Skills</h2>
 			<div class="skill-tags">
+				<span class="skill-tag"><span class="skill-inner">Figma</span></span>
+				<span class="skill-tag"><span class="skill-inner">Branding</span></span>
+				<span class="skill-tag"><span class="skill-inner">Print</span></span>
+				<span class="skill-tag"><span class="skill-inner">Illustration</span></span>
 				<span class="skill-tag"><span class="skill-inner">Typescript</span></span>
 				<span class="skill-tag"><span class="skill-inner">Sveltekit</span></span>
 				<span class="skill-tag"><span class="skill-inner">Angular</span></span>
@@ -138,14 +138,17 @@
 				<span class="skill-tag"><span class="skill-inner">Tailwind</span></span>
 				<span class="skill-tag"><span class="skill-inner">SVG animation</span></span>
 				<span class="skill-tag"><span class="skill-inner">HTML</span></span>
-				<span class="skill-tag"><span class="skill-inner">Wordpress</span></span>
-				<span class="skill-tag"><span class="skill-inner">C++</span></span>
 			</div>
 		</div>
 
 			<div class="offline-section">
 				<h2>Offline</h2>
 				<p>I spend my free time rearranging my space, exploring new ideas, and getting lost in good games.</p>
+			</div>
+
+			<div class="contact-section">
+				<h2>Let's work together</h2>
+				<p>Email me at <a href="mailto:camilla.coronado@gmail.com">camilla.coronado@gmail.com</a>.</p>
 			</div>
 		</div>
 		<div class="right-section work">
@@ -155,6 +158,7 @@
 					<button class="tablinks" onclick="openProject(event, 'two')">2</button>
 					<button class="tablinks" onclick="openProject(event, 'three')">3</button>
 					<button class="tablinks" onclick="openProject(event, 'four')">4</button>
+					<button class="tablinks" onclick="openProject(event, 'five')">5</button>
 				</div>
 			</div>
 			
@@ -166,13 +170,20 @@
 							<div class="tags">
 								<span class="desc">Founder</span>
 								<span class="desc">Design</span>
+								<span class="desc">Branding</span>
 								<span class="desc">SvelteKit</span>
 							</div>
-							<p class="summary">Designed and prototyped Thirdspace, a location based social platform for facilitating spontaneous group meetups. Architected user flows for algorithmic group matching, time constrained planning windows, and post meetup rating systems. Built realtime chat infrastructure with firebase realtime database as initial MVP, implementing live message sync and reaction aggregation.</p>
+							<p class="summary">Designed and prototyped Thirdspace, a location based social platform for facilitating spontaneous group meetups. Architected user flows for algorithmic group matching, time constrained planning windows, and post meetup rating systems. Built realtime chat infrastructure with firebase realtime database as initial MVP, implementing live message sync and reaction aggregation. Designed the brand and launch campaign, from the style guide to posters and social ads.</p>
 						</div>
-						<div class="portfolio-imgs thirdspace">
-							<figure><img src="img/thirdspace-mobile-1.png"></figure>
-							<figure><img src="img/thirdspace-mobile.png"></figure>
+						<div class="portfolio-imgs rows">
+							<div class="img-row">
+								<figure class="lead" style="flex-grow: 77.3"><img src="img/thirdspace-poster-diner.jpg" alt="ThirdSpace poster: three friends sharing milkshakes in a retro diner, framed by a starburst, with a round QR code"></figure>
+								<figure style="flex-grow: 100"><img src="img/thirdspace-ad-rocket.png" alt="ThirdSpace social ad: Community shouldn't be rocket science"></figure>
+							</div>
+							<div class="img-row">
+								<figure style="flex-grow: 46"><img src="img/thirdspace-mobile-match.png" alt="ThirdSpace app home screen showing a new group match and notifications"></figure>
+								<figure style="flex-grow: 48"><img src="img/thirdspace-mobile.png" alt="ThirdSpace app feedback screen for rating a meetup"></figure>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -180,15 +191,32 @@
 				<div id="two" class="tabcontent">
 					<div class="project-card">
 						<div class="project-info">
-							<h3>Simcluster Analytics</h3>
+							<h3>Print Design</h3>
 							<div class="tags">
-								<span class="desc">React</span>
-								<span class="desc">Design</span>
+								<span class="desc">Graphic Design</span>
+								<span class="desc">Print</span>
+								<span class="desc">Layout</span>
 							</div>
-							<p class="summary">Built an analytics dashboard for Simcluster's virtual economy, implementing multiple coordinated visualizations, including cumulative flow charts, temporal activity heatmaps, user leaderboards, and action breakdowns. Structured firebase queries to handle datasets scaling to 10k+ transactions.</p> 
+							<p class="summary">Designed a multi page travel itinerary for Alaska, structuring each day as a visual timeline with coordinated typography and watercolor imagery. Built an interactive version for Carmel, implementing page turn animation and mapped daily routes. Designed themed event invitations and a two sided door hanger for Eagle River Lawn &amp; Snow, organizing seasonal services, pricing, and a signup QR code within a narrow vertical format.</p>
 						</div>
-						<div class="portfolio-imgs">
-							<figure><img src="img/sim-analytics-desktop.png"></figure>
+						<div class="portfolio-imgs rows">
+							<div class="img-row">
+								<figure class="lead" style="flex-grow: 1"><img src="img/itinerary-alaska-haunted-house.jpg" alt="Alaska itinerary page for October 28: a watercolor haunted house, an old truck full of leaves, hiking boots, and a beaver around the day's schedule"></figure>
+								<figure style="flex-grow: 1"><img src="img/itinerary-alaska-mountains.jpg" alt="Alaska itinerary page for November 3: watercolor mountains, a waterfall, a campfire breakfast, and a plane around the day's schedule"></figure>
+							</div>
+							<div class="img-row">
+								<figure style="flex-grow: 1"><img src="img/itinerary-carmel-cover.jpg" alt="Carmel itinerary cover: a treasure map with a compass and a postmark for August 18 to 22"></figure>
+								<figure style="flex-grow: 1"><img src="img/itinerary-carmel-market-day.jpg" alt="Carmel itinerary page for a day at the farmers market and the beach"></figure>
+							</div>
+							<div class="img-row">
+								<figure class="lead" style="flex-grow: 70.8"><img src="img/flyer-30th-birthday.jpg" alt="30th birthday invitation: a collage of disco balls, a peony, a megaphone, and a childhood photo wearing a party hat"></figure>
+								<figure style="flex-grow: 65.7"><img src="img/flyer-galentine.jpg" alt="Galentine's PJ Party invitation in red and pink with hearts around a white arch"></figure>
+								<figure style="flex-grow: 62.3"><img src="img/flyer-twenty-ate.jpg" alt="Twenty Ate birthday invitation: a cartoon girl, a treasure chest, arcade tickets, and a prize wheel on purple"></figure>
+							</div>
+							<div class="img-row small">
+								<figure style="flex-grow: 38.5"><img src="img/flyer-eagle-river-front.jpg" alt="Front of the Eagle River Lawn and Snow door hanger: snow removal prices, a snowplow, and contact details on bright blue"></figure>
+								<figure style="flex-grow: 38.5"><img src="img/flyer-eagle-river-back.jpg" alt="Back of the door hanger: spring, summer, and fall lawn services in colored bands with a QR code"></figure>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -196,21 +224,47 @@
 				<div id="three" class="tabcontent">
 					<div class="project-card">
 						<div class="project-info">
-							<h3>SFOS</h3>
+							<h3>CakeDay</h3>
 							<div class="tags">
-								<span class="desc">Sveltekit</span>
 								<span class="desc">Design</span>
+								<span class="desc">React Native</span>
+								<span class="desc">Expo</span>
+								<span class="desc">Firebase</span>
 							</div>
-							<p class="summary">Won SF10X hackathon with SFOS, a civic infrastructure platform matching technical talent with government initiatives. Architected and implemented project discovery system, user authentication, and contributor matching logic. Delivered functional platform for hackathon presentation, currently expanding feature set for public release.</p> 
+							<p class="summary">Designed and built CakeDay, a React Native app for tracking birthdays, anniversaries, and gift ideas. Implemented scheduled reminders, contact import with duplicate detection, and Apple and Google sign in. Structured firebase cloud sync to carry locally saved contacts and settings into a user's account on first sign in.</p>
 						</div>
-						<div class="portfolio-imgs">
-							<figure><img src="img/sfos-desktop.png"></figure>
-							<figure><img src="img/sfos-2.png"></figure>
+						<div class="portfolio-imgs rows">
+							<div class="img-row">
+								<figure class="lead" style="flex-grow: 1"><img src="img/wrapped-home.png" alt="CakeDay home screen listing upcoming birthdays and an anniversary"></figure>
+								<figure style="flex-grow: 1"><img src="img/wrapped-detail.png" alt="CakeDay profile for a friend with likes, dislikes, and past and planned gifts"></figure>
+								<figure style="flex-grow: 1"><img src="img/wrapped-add.png" alt="CakeDay form for adding a celebration, with choices for occasion and relationship"></figure>
+							</div>
 						</div>
 					</div>
 				</div>
 
 				<div id="four" class="tabcontent">
+					<div class="project-card">
+						<div class="project-info">
+							<h3>Cache Humane Society Staff App</h3>
+							<div class="tags">
+								<span class="desc">Design</span>
+								<span class="desc">SvelteKit</span>
+								<span class="desc">Firebase</span>
+								<span class="desc">Tailwind</span>
+							</div>
+							<p class="summary">Designed and built a staff app for Cache Humane Society, centralizing kennel assignments, feeding, medical care, playgroups, and day trips. Integrated ShelterManager, Google Sheets, and Slack, parsing staff messages into structured care logs for each dog. Implemented realtime updates and role based permissions for staff, coordinators, and volunteers. Screens use sample data.</p>
+						</div>
+						<div class="portfolio-imgs rows">
+							<div class="img-row">
+								<figure class="lead" style="flex-grow: 137.7"><img src="img/shelter-dashboard.png" alt="Cache Humane Society staff app dashboard with the shift checklist, handoff notes, dog arrivals and adoptions, and dogs that need attention"></figure>
+								<figure class="lead" style="flex-grow: 46.2"><img src="img/shelter-mobile-daytrips.png" alt="Day trips board showing which dog is out and which are eligible to go"></figure>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div id="five" class="tabcontent">
 					<div class="project-card">
 						<div class="project-info">
 							<h3>FinTech</h3>
@@ -222,7 +276,7 @@
 							<p class="summary">Implemented interactive globe visualization displaying financial data through positioned 3d assets. Solved coordinate transformation for ~80 models to maintain spatial relationships during user driven rotation. Built and maintained design system ensuring visual consistency across 2d UI and 3d rendering contexts.</p> 
 						</div>
 						<div class="portfolio-imgs">
-							<figure><img src="img/fintech-desktop.png"></figure>
+							<figure><img src="img/fintech-desktop.png" alt="FinTech website mockup with a globe covered in industry icons, an hourglass, and a stock chart"></figure>
 						</div>
 					</div>
 				</div>
