@@ -591,8 +591,7 @@ h1.work,
 
 
 	.moon.moon {
-		top: 25%;
-		right: 5%;
+		top: calc(84px + 7.5vh);
 	}
 
 	.profile-image {
@@ -973,9 +972,16 @@ h1.work,
   border-radius: 50%;
   background: #F4F1DE;
   box-shadow: 0 0 40px rgba(244, 241, 222, 0.5);
-  top: 35%;
+  /* just under the project buttons */
+  top: calc(140px + max(70px, 8.5vh));
   right: 5%;
   z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* text is in front of it (see dimMoon in portfolio.js) */
+.moon.dim {
+  opacity: 0.25;
 }
 
 .moon::before,

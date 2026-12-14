@@ -17,6 +17,36 @@ function openProject(evt, projName) {
     }
     document.getElementById(projName).style.display = "inline-block";
     evt.currentTarget.className += " active";
+    // start each project at the top; phones can scroll the page as well as the project
+    document.querySelector('.content').scrollTop = 0;
+    window.scrollTo(0, 0);
+    dimMoon();
+}
+
+/* Dim the moon while project text is in front of it, so the text stays readable */
+function dimMoon() {
+	const moon = document.querySelector('.moon');
+	const view = document.querySelector('.content').getBoundingClientRect();
+	const circle = moon.getBoundingClientRect();
+	const radius = circle.width / 2;
+	const x = circle.left + radius;
+	const y = circle.top + radius;
+	
+	const covered = [...document.querySelectorAll('.project-info h3, .desc, .summary')].some(el => {
+		const range = document.createRange();
+		range.selectNodeContents(el);
+		const text = range.getBoundingClientRect();
+		// only the part that is scrolled into view counts
+		const top = Math.max(text.top, view.top);
+		const bottom = Math.min(text.bottom, view.bottom);
+		if (!text.width || top >= bottom) return false;
+		
+		const nearestX = Math.max(text.left, Math.min(x, text.right));
+		const nearestY = Math.max(top, Math.min(y, bottom));
+		return Math.hypot(nearestX - x, nearestY - y) < radius;
+	});
+	
+	moon.classList.toggle('dim', covered);
 }
 
 function createStars() {
@@ -189,6 +219,11 @@ document.addEventListener('DOMContentLoaded', () => {
 			if (section) section.style.opacity = '0';
 		});
 	});
+	
+	// keep the moon readable behind text as things move
+	document.querySelector('.content').addEventListener('scroll', dimMoon);
+	workSection.addEventListener('animationend', dimMoon);
+	window.addEventListener('resize', dimMoon);
 	
 	// default state
 	showHome();
