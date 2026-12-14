@@ -55,9 +55,6 @@
 						<h1 class= "home">Hi there.</h1>
 						<h1 class= "home">I'm Camilla</h1>
 					</div>
-					<div class="role-text home">
-						<h2 class="home">Front End Developer</h2>
-					</div>
 				</div>
 				
 
@@ -107,7 +104,6 @@
 					</a>
 				</div>
 			</div>
-				<h2 class="mobile-h2">Front End Developer<br>& Designer</h2>
 		</div>
 			</div>
 
@@ -125,12 +121,16 @@
 
 			<div class="about-content">
 				<h2>Me</h2>
-				<p>I've been a front end developer for over 10 years with expertise in SVG animation, fully responsive design, cross-browser compatibility, and accessibility. I have a serious love for all things CSS. I'm extremely passionate about all my work. I want to make everything better.</p>
+				<p>I'm a designer and a front end developer. On the design side, I create brands, posters, invitations, and app interfaces. On the code side, I've spent over 10 years building fully responsive, accessible websites, with expertise in SVG animation and cross-browser compatibility. I have a serious love for all things CSS. I'm extremely passionate about all my work. I want to make everything better.</p>
 			</div>
 
 			<div class="skills-section">
 			<h2>Skills</h2>
 			<div class="skill-tags">
+				<span class="skill-tag"><span class="skill-inner">Figma</span></span>
+				<span class="skill-tag"><span class="skill-inner">Branding</span></span>
+				<span class="skill-tag"><span class="skill-inner">Print</span></span>
+				<span class="skill-tag"><span class="skill-inner">Illustration</span></span>
 				<span class="skill-tag"><span class="skill-inner">Typescript</span></span>
 				<span class="skill-tag"><span class="skill-inner">Sveltekit</span></span>
 				<span class="skill-tag"><span class="skill-inner">Angular</span></span>
@@ -138,8 +138,6 @@
 				<span class="skill-tag"><span class="skill-inner">Tailwind</span></span>
 				<span class="skill-tag"><span class="skill-inner">SVG animation</span></span>
 				<span class="skill-tag"><span class="skill-inner">HTML</span></span>
-				<span class="skill-tag"><span class="skill-inner">Wordpress</span></span>
-				<span class="skill-tag"><span class="skill-inner">C++</span></span>
 			</div>
 		</div>
 
@@ -147,14 +145,17 @@
 				<h2>Offline</h2>
 				<p>I spend my free time rearranging my space, exploring new ideas, and getting lost in good games.</p>
 			</div>
+
+			<div class="contact-section">
+				<h2>Let's work together</h2>
+				<p>Email me at <a href="mailto:camilla.coronado@gmail.com">camilla.coronado@gmail.com</a>.</p>
+			</div>
 		</div>
 		<div class="right-section work">
 			<div class="work-header">
 				<div class="tab">
 					<button class="tablinks" onclick="openProject(event, 'one')" id="defaultOpen">1</button>
 					<button class="tablinks" onclick="openProject(event, 'two')">2</button>
-					<button class="tablinks" onclick="openProject(event, 'three')">3</button>
-					<button class="tablinks" onclick="openProject(event, 'four')">4</button>
 				</div>
 			</div>
 			
@@ -166,51 +167,28 @@
 							<div class="tags">
 								<span class="desc">Founder</span>
 								<span class="desc">Design</span>
+								<span class="desc">Branding</span>
 								<span class="desc">SvelteKit</span>
 							</div>
-							<p class="summary">Designed and prototyped Thirdspace, a location based social platform for facilitating spontaneous group meetups. Architected user flows for algorithmic group matching, time constrained planning windows, and post meetup rating systems. Built realtime chat infrastructure with firebase realtime database as initial MVP, implementing live message sync and reaction aggregation.</p>
+							<p class="summary">Designed and prototyped Thirdspace, a location based social platform for facilitating spontaneous group meetups. Architected user flows for algorithmic group matching, time constrained planning windows, and post meetup rating systems. Built realtime chat infrastructure with firebase realtime database as initial MVP, implementing live message sync and reaction aggregation. Designed the brand and launch campaign, from the style guide to posters and social ads.</p>
 						</div>
 						<div class="portfolio-imgs thirdspace">
-							<figure><img src="img/thirdspace-mobile-1.png"></figure>
-							<figure><img src="img/thirdspace-mobile.png"></figure>
+							<div class="thirdspace-row">
+								<figure class="lead" style="flex-grow: 67.4"><img src="img/thirdspace-poster-diner.jpg" alt="ThirdSpace poster: three friends sharing milkshakes in a retro diner, framed by a starburst, with a round QR code"></figure>
+								<div class="thirdspace-stack">
+									<figure style="flex-grow: 64"><img src="img/thirdspace-poster-rocket.png" alt="ThirdSpace poster: a rocket with a QR code for its window, headed Making connections isn't rocket science"></figure>
+									<figure style="flex-grow: 100"><img src="img/thirdspace-ad-rocket.png" alt="ThirdSpace social ad: Community shouldn't be rocket science"></figure>
+								</div>
+							</div>
+							<div class="thirdspace-row">
+								<figure style="flex-grow: 46"><img src="img/thirdspace-mobile-match.png" alt="ThirdSpace app home screen showing a new group match and notifications"></figure>
+								<figure style="flex-grow: 48"><img src="img/thirdspace-mobile.png" alt="ThirdSpace app feedback screen for rating a meetup"></figure>
+							</div>
 						</div>
 					</div>
 				</div>
 
 				<div id="two" class="tabcontent">
-					<div class="project-card">
-						<div class="project-info">
-							<h3>Simcluster Analytics</h3>
-							<div class="tags">
-								<span class="desc">React</span>
-								<span class="desc">Design</span>
-							</div>
-							<p class="summary">Built an analytics dashboard for Simcluster's virtual economy, implementing multiple coordinated visualizations, including cumulative flow charts, temporal activity heatmaps, user leaderboards, and action breakdowns. Structured firebase queries to handle datasets scaling to 10k+ transactions.</p> 
-						</div>
-						<div class="portfolio-imgs">
-							<figure><img src="img/sim-analytics-desktop.png"></figure>
-						</div>
-					</div>
-				</div>
-
-				<div id="three" class="tabcontent">
-					<div class="project-card">
-						<div class="project-info">
-							<h3>SFOS</h3>
-							<div class="tags">
-								<span class="desc">Sveltekit</span>
-								<span class="desc">Design</span>
-							</div>
-							<p class="summary">Won SF10X hackathon with SFOS, a civic infrastructure platform matching technical talent with government initiatives. Architected and implemented project discovery system, user authentication, and contributor matching logic. Delivered functional platform for hackathon presentation, currently expanding feature set for public release.</p> 
-						</div>
-						<div class="portfolio-imgs">
-							<figure><img src="img/sfos-desktop.png"></figure>
-							<figure><img src="img/sfos-2.png"></figure>
-						</div>
-					</div>
-				</div>
-
-				<div id="four" class="tabcontent">
 					<div class="project-card">
 						<div class="project-info">
 							<h3>FinTech</h3>

@@ -63,7 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	const sun = document.querySelector('.sun');
 	const cloud = document.querySelector('.cloud-container');
 	const heroText = document.querySelector('.hero-text');
-    const h2Home = document.querySelector('h2.home');
 
 	const homeWedge = document.querySelector('.nav-home-wedge');
 	const aboutWedge = document.querySelector('.nav-about-wedge');
@@ -110,7 +109,6 @@ document.addEventListener('DOMContentLoaded', () => {
 			<h1>Hi there.</h1>
 			<h1>I'm Camilla</h1>
 		`;
-		h2Home.style.display = 'flex';
 		
 		document.querySelector('.home-bg').style.opacity = '1';
         setTimeout(() => {
@@ -136,7 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		if (moon) moon.style.display = 'none';
 		
 		heroText.innerHTML = `<h1>About</h1>`;
-		h2Home.style.display = 'none';
 		
         document.querySelector('.about-bg').style.opacity = '1';
         setTimeout(() => {
@@ -162,7 +159,6 @@ document.addEventListener('DOMContentLoaded', () => {
 		if (moon) moon.style.display = 'block';
 		
 		heroText.innerHTML = `<h1>My Work</h1>`;
-		h2Home.style.display = 'none';
 		
 		document.querySelector('.work-bg').style.opacity = '1';
         setTimeout(() => {
