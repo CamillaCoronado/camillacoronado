@@ -156,6 +156,9 @@
 				<div class="tab">
 					<button class="tablinks" onclick="openProject(event, 'one')" id="defaultOpen">1</button>
 					<button class="tablinks" onclick="openProject(event, 'two')">2</button>
+					<button class="tablinks" onclick="openProject(event, 'three')">3</button>
+					<button class="tablinks" onclick="openProject(event, 'four')">4</button>
+					<button class="tablinks" onclick="openProject(event, 'five')">5</button>
 				</div>
 			</div>
 			
@@ -172,15 +175,15 @@
 							</div>
 							<p class="summary">Designed and prototyped Thirdspace, a location based social platform for facilitating spontaneous group meetups. Architected user flows for algorithmic group matching, time constrained planning windows, and post meetup rating systems. Built realtime chat infrastructure with firebase realtime database as initial MVP, implementing live message sync and reaction aggregation. Designed the brand and launch campaign, from the style guide to posters and social ads.</p>
 						</div>
-						<div class="portfolio-imgs thirdspace">
-							<div class="thirdspace-row">
+						<div class="portfolio-imgs rows">
+							<div class="img-row">
 								<figure class="lead" style="flex-grow: 67.4"><img src="img/thirdspace-poster-diner.jpg" alt="ThirdSpace poster: three friends sharing milkshakes in a retro diner, framed by a starburst, with a round QR code"></figure>
-								<div class="thirdspace-stack">
+								<div class="img-stack">
 									<figure style="flex-grow: 64"><img src="img/thirdspace-poster-rocket.png" alt="ThirdSpace poster: a rocket with a QR code for its window, headed Making connections isn't rocket science"></figure>
 									<figure style="flex-grow: 100"><img src="img/thirdspace-ad-rocket.png" alt="ThirdSpace social ad: Community shouldn't be rocket science"></figure>
 								</div>
 							</div>
-							<div class="thirdspace-row">
+							<div class="img-row">
 								<figure style="flex-grow: 46"><img src="img/thirdspace-mobile-match.png" alt="ThirdSpace app home screen showing a new group match and notifications"></figure>
 								<figure style="flex-grow: 48"><img src="img/thirdspace-mobile.png" alt="ThirdSpace app feedback screen for rating a meetup"></figure>
 							</div>
@@ -189,6 +192,80 @@
 				</div>
 
 				<div id="two" class="tabcontent">
+					<div class="project-card">
+						<div class="project-info">
+							<h3>Flyers &amp; Invitations</h3>
+							<div class="tags">
+								<span class="desc">Graphic Design</span>
+								<span class="desc">Print</span>
+								<span class="desc">Layout</span>
+							</div>
+							<p class="summary">Print and party pieces with a look of their own. For Eagle River Lawn &amp; Snow, a two sided door hanger that sells snow removal on the front and walks through spring, summer, and fall services on the back. The rest are invitations: a collage for my 30th birthday, a Galentine's pajama party, and an arcade themed 28th called Twenty Ate.</p>
+						</div>
+						<div class="portfolio-imgs rows">
+							<div class="img-row">
+								<div class="img-pair" style="flex-grow: 77">
+									<figure style="flex-grow: 38.5"><img src="img/flyer-eagle-river-front.jpg" alt="Front of the Eagle River Lawn and Snow door hanger: snow removal prices, a snowplow, and contact details on bright blue"></figure>
+									<figure style="flex-grow: 38.5"><img src="img/flyer-eagle-river-back.jpg" alt="Back of the door hanger: spring, summer, and fall lawn services in colored bands with a QR code"></figure>
+								</div>
+								<figure class="lead" style="flex-grow: 70.8"><img src="img/flyer-30th-birthday.jpg" alt="30th birthday invitation: a collage of disco balls, a peony, a megaphone, and a childhood photo wearing a party hat"></figure>
+							</div>
+							<div class="img-row">
+								<figure style="flex-grow: 65.7"><img src="img/flyer-galentine.jpg" alt="Galentine's PJ Party invitation in red and pink with hearts around a white arch"></figure>
+								<figure style="flex-grow: 62.3"><img src="img/flyer-twenty-ate.jpg" alt="Twenty Ate birthday invitation: a cartoon girl, a treasure chest, arcade tickets, and a prize wheel on purple"></figure>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div id="three" class="tabcontent">
+					<div class="project-card">
+						<div class="project-info">
+							<h3>CakeDay</h3>
+							<div class="tags">
+								<span class="desc">Design</span>
+								<span class="desc">React Native</span>
+								<span class="desc">Expo</span>
+								<span class="desc">Firebase</span>
+							</div>
+							<p class="summary">Designed and built a mobile app for remembering the people you love. CakeDay keeps birthdays and anniversaries in one place, sends a reminder before each one, and saves what everyone likes, what you plan to give them, and which gifts they loved. Built in React Native with Firebase sync, contact import, and Google and Apple sign in.</p>
+						</div>
+						<div class="portfolio-imgs rows">
+							<div class="img-row phones">
+								<figure style="flex-grow: 1"><img src="img/wrapped-home.png" alt="CakeDay home screen listing upcoming birthdays and an anniversary"></figure>
+								<figure style="flex-grow: 1"><img src="img/wrapped-detail.png" alt="CakeDay profile for a friend with likes, dislikes, and past and planned gifts"></figure>
+								<figure style="flex-grow: 1"><img src="img/wrapped-add.png" alt="CakeDay form for adding a celebration, with choices for occasion and relationship"></figure>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div id="four" class="tabcontent">
+					<div class="project-card">
+						<div class="project-info">
+							<h3>Shelter Dog Staff App</h3>
+							<div class="tags">
+								<span class="desc">Design</span>
+								<span class="desc">SvelteKit</span>
+								<span class="desc">Firebase</span>
+								<span class="desc">Tailwind</span>
+							</div>
+							<p class="summary">Designed and built a staff app that keeps daily dog care in one place for an animal shelter. The dashboard shows each shift what needs doing, which dogs are coming and going, and who is due for a bath or some playtime. Other pages cover kennels, feeding, cleaning, medical care, playgroups, and day trips, and it all works on a phone in the kennels. Screens use sample data.</p>
+						</div>
+						<div class="portfolio-imgs rows">
+							<div class="img-row">
+								<figure class="lead" style="flex-grow: 100"><img src="img/shelter-dashboard.png" alt="Shelter app dashboard with the shift checklist, handoff notes, dog arrivals and adoptions, and dogs that need attention"></figure>
+							</div>
+							<div class="img-row phones">
+								<figure style="flex-grow: 1"><img src="img/shelter-mobile-dashboard.png" alt="Shelter app dashboard on a phone"></figure>
+								<figure style="flex-grow: 1"><img src="img/shelter-mobile-playgroups.png" alt="Playgroups list showing which dogs are ready to play and which need caution"></figure>
+								<figure style="flex-grow: 1"><img src="img/shelter-mobile-daytrips.png" alt="Day trips board showing which dog is out and which are eligible to go"></figure>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div id="five" class="tabcontent">
 					<div class="project-card">
 						<div class="project-info">
 							<h3>FinTech</h3>
@@ -200,7 +277,7 @@
 							<p class="summary">Implemented interactive globe visualization displaying financial data through positioned 3d assets. Solved coordinate transformation for ~80 models to maintain spatial relationships during user driven rotation. Built and maintained design system ensuring visual consistency across 2d UI and 3d rendering contexts.</p> 
 						</div>
 						<div class="portfolio-imgs">
-							<figure><img src="img/fintech-desktop.png"></figure>
+							<figure><img src="img/fintech-desktop.png" alt="FinTech website mockup with a globe covered in industry icons, an hourglass, and a stock chart"></figure>
 						</div>
 					</div>
 				</div>

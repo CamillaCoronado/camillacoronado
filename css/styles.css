@@ -873,24 +873,24 @@ h1.work,
 	border-radius: 8px;
 }
 
-.portfolio-imgs.thirdspace {
+.portfolio-imgs.rows {
 	flex-direction: column;
 	flex-wrap: nowrap;
 }
 
 /* each figure's flex-grow matches its image's proportions, so a row lines up at one height */
-.thirdspace-row {
+.img-row {
 	display: flex;
 	gap: 20px;
 }
 
-.portfolio-imgs.thirdspace figure {
+.portfolio-imgs.rows figure {
 	margin: 0;
 	flex-basis: 0;
 	min-width: 0;
 }
 
-.thirdspace-stack {
+.img-stack {
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
@@ -898,11 +898,16 @@ h1.work,
 	min-width: 0;
 }
 
-.portfolio-imgs.thirdspace .thirdspace-stack figure {
+.portfolio-imgs.rows .img-stack figure {
 	flex-basis: auto;
 }
 
-.portfolio-imgs.thirdspace img {
+/* two figures that stay side by side when a row wraps on phones */
+.img-pair {
+	display: contents;
+}
+
+.portfolio-imgs.rows img {
 	display: block;
 	width: 100%;
 	box-shadow: 0 8px 24px rgba(0,0,0,0.4);
@@ -913,20 +918,55 @@ h1.work,
 		flex-direction: column;
 	}
 	
-	.thirdspace-row {
+	.img-row {
 		flex-wrap: wrap;
 	}
 
-	.portfolio-imgs.thirdspace figure.lead,
-	.thirdspace-stack {
+	.img-row,
+	.img-pair,
+	.img-stack {
+		gap: 12px;
+	}
+
+	.img-pair {
+		display: flex;
+	}
+
+	.portfolio-imgs.rows figure.lead,
+	.img-pair,
+	.img-stack {
 		flex-basis: 100%;
 	}
 
-	.thirdspace-stack {
+	/* three phone screens are too small side by side, so they swipe instead */
+	.img-row.phones {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		padding-bottom: 12px;
+	}
+
+	.portfolio-imgs.rows .phones figure {
+		flex: 0 0 62%;
+		scroll-snap-align: start;
+	}
+
+	/* five project buttons have to fit across a phone */
+	.tab {
+		gap: 10px;
+	}
+
+	.tab button {
+		width: 50px;
+		height: 50px;
+		padding: 0;
+	}
+
+	.img-stack {
 		flex-direction: row;
 	}
 
-	.portfolio-imgs.thirdspace .thirdspace-stack figure {
+	.portfolio-imgs.rows .img-stack figure {
 		flex-basis: 0;
 	}
 }
