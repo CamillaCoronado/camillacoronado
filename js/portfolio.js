@@ -87,9 +87,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	}
 	
 	// get all nav links
-	const homeLinks = document.querySelectorAll('.nav-label.label-home, .mobile-nav a:nth-child(1)');
-	const aboutLinks = document.querySelectorAll('.nav-label.label-about, .mobile-nav a:nth-child(2)');
-	const workLinks = document.querySelectorAll('.nav-label.label-work, .mobile-nav a:nth-child(3)');
+	const homeLinks = document.querySelectorAll('.nav-label.label-home, .mobile-nav .links a:nth-child(1)');
+	const aboutLinks = document.querySelectorAll('.nav-label.label-about, .mobile-nav .links a:nth-child(2)');
+	const workLinks = document.querySelectorAll('.nav-label.label-work, .mobile-nav .links a:nth-child(3)');
 	
 	function showHome(e) {
 		if (e) e.preventDefault();
@@ -188,6 +188,15 @@ document.addEventListener('DOMContentLoaded', () => {
 			const section = document.querySelector('.section-' + this.classList[1]);
 			if (section) section.style.opacity = '0';
 		});
+	});
+	
+	// the moon drifts up and fades as a project scrolls, so it never sits behind the text
+	const workContent = document.querySelector('.content');
+	const workMoon = document.querySelector('.moon');
+	workContent.addEventListener('scroll', () => {
+		const y = workContent.scrollTop;
+		workMoon.style.translate = `0 ${-y}px`;
+		workMoon.style.opacity = Math.max(0, 1 - y / 80);
 	});
 	
 	// default state

@@ -39,6 +39,10 @@
 	}
 }
 
+:root {
+	--moon: max(80px, 8vw);
+}
+
 * {
 	margin: 0;
 	padding: 0;
@@ -309,17 +313,19 @@ h1.work,
 	object-fit: contain;
 }
 
+/* behind the photo, starting level with the top of it */
 .sun {
-	width: 115vw;
-	height: 100vw;
-	max-height: 150px;
-	bottom: 0;
+	--sun: min(92vw, 52vh);
+	width: var(--sun);
+	height: var(--sun);
+	top: 33vh;
 	left: 50%;
 	transform: translateX(-50%) translateY(100%);
 	position: fixed;
 	background: #ffd700;
+	box-shadow: 0 0 60px rgba(255, 215, 0, 0.6);
 	z-index: 1;
-	border-radius: 50% 50% 0 0;
+	border-radius: 50%;
 }
 
 .sun.risen {
@@ -588,11 +594,6 @@ h1.work,
 	}
 
 
-	.moon.moon {
-		top: 45%;
-		left: 34%;
-	}
-
 	.profile-image {
 		width: 100%;
 		height: 100vh;
@@ -607,15 +608,9 @@ h1.work,
 	}
 
 	.sun {
-		width: 115vw;
-		height: 100vh;
-		max-height: none;
-		bottom: -80%;
-		top: auto;
-		left: 50%;
-		right: auto;
-		transform: translateX(-50%);
-		position: fixed;
+		--sun: min(50vw, 66vh);
+		top: 10vh;
+		left: 75%;
 	}
 
 	.hamburger {
@@ -624,6 +619,15 @@ h1.work,
 
 	.work-header {
 		padding: 40px 60px 20px 60px;
+	}
+}
+
+/* wide enough for the sun to rise between the menu and the photo */
+@media (min-width: 1280px) {
+	.sun {
+		--sun: min(46vw, 85vh);
+		top: calc(100vh - 0.56 * var(--sun));
+		left: 50%;
 	}
 }
 
@@ -687,6 +691,18 @@ h1.work,
 .cloud {
 	width: 100%;
 	height: auto;
+}
+
+/* on phones the cloud sits above the first line of text and scrolls away with the title */
+@media (max-width: 814px) {
+	.cloud-container {
+		--cloud: min(75vw, 300px);
+		position: absolute;
+		top: calc(214px - 0.47 * var(--cloud));
+		right: 0;
+		width: var(--cloud);
+		margin: 0;
+	}
 }
 
 .about-content h2,
@@ -902,13 +918,6 @@ h1.work,
 	box-shadow: 0 8px 24px rgba(0,0,0,0.4);
 }
 
-/* see-through images, so the shadow follows the artwork instead of a box */
-.portfolio-imgs.rows .cutout img {
-	border-radius: 0;
-	box-shadow: none;
-	filter: drop-shadow(0 8px 12px rgba(0,0,0,0.4));
-}
-
 /* on tablets and phones the first image takes a full line and the rest share the next */
 @media (max-width: 1024px) {
 	.img-row {
@@ -956,16 +965,32 @@ h1.work,
   animation: twinkle 3.5s ease-in-out infinite;
 }
 
+/* lines up with the top of the scrolling content, so the moon always sits beside the project title */
+.moon-spot {
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  max-width: 832px;
+  height: 0;
+}
+
 .moon {
-  position: fixed;
-  width: max(80px, 8vw);
-  height: max(80px, 8vw);
+  position: absolute;
+  top: 22px;
+  right: 32px;
+  width: var(--moon);
+  height: var(--moon);
   border-radius: 50%;
   background: #F4F1DE;
   box-shadow: 0 0 40px rgba(244, 241, 222, 0.5);
-  top: -24px;
-  left: -24px;
-  z-index: 1;
+}
+
+/* keeps titles, tags and text from running behind the moon */
+.project-info::before {
+  content: '';
+  float: right;
+  width: calc(var(--moon) + 16px);
+  height: calc(var(--moon) - 10px);
 }
 
 .moon::before,
