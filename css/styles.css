@@ -890,18 +890,6 @@ h1.work,
 	min-width: 0;
 }
 
-.img-stack {
-	display: flex;
-	flex-direction: column;
-	gap: 20px;
-	flex: 32.6 1 0;
-	min-width: 0;
-}
-
-.portfolio-imgs.rows .img-stack figure {
-	flex-basis: auto;
-}
-
 /* a narrower row, sized so two tall images match the height of the row above */
 .img-row.small {
 	width: 39%;
@@ -914,14 +902,17 @@ h1.work,
 	box-shadow: 0 8px 24px rgba(0,0,0,0.4);
 }
 
+/* see-through images, so the shadow follows the artwork instead of a box */
+.portfolio-imgs.rows .cutout img {
+	border-radius: 0;
+	box-shadow: none;
+	filter: drop-shadow(0 8px 12px rgba(0,0,0,0.4));
+}
+
 /* on tablets and phones the first image takes a full line and the rest share the next */
 @media (max-width: 1024px) {
 	.img-row {
 		flex-wrap: wrap;
-	}
-
-	.img-row,
-	.img-stack {
 		gap: 12px;
 	}
 
@@ -929,17 +920,8 @@ h1.work,
 		width: 100%;
 	}
 
-	.portfolio-imgs.rows figure.lead,
-	.img-stack {
+	.portfolio-imgs.rows figure.lead {
 		flex-basis: 100%;
-	}
-
-	.img-stack {
-		flex-direction: row;
-	}
-
-	.portfolio-imgs.rows .img-stack figure {
-		flex-basis: 0;
 	}
 }
 
