@@ -23,30 +23,45 @@ function openProject(evt, projName) {
     dimMoon();
 }
 
+/* True if any visible text in a scrolling area passes the touches(text) check */
+function textInFront(area, selector, touches) {
+	const view = area.getBoundingClientRect();
+	
+	return [...area.querySelectorAll(selector)].some(el => {
+		const range = document.createRange();
+		range.selectNodeContents(el);
+		const { left, right, width, top, bottom } = range.getBoundingClientRect();
+		// only the part that is scrolled into view counts
+		const text = { left, right, top: Math.max(top, view.top), bottom: Math.min(bottom, view.bottom) };
+		return width > 0 && text.top < text.bottom && touches(text);
+	});
+}
+
 /* Dim the moon while project text is in front of it, so the text stays readable */
 function dimMoon() {
 	const moon = document.querySelector('.moon');
-	const view = document.querySelector('.content').getBoundingClientRect();
 	const circle = moon.getBoundingClientRect();
 	const radius = circle.width / 2;
 	const x = circle.left + radius;
 	const y = circle.top + radius;
 	
-	const covered = [...document.querySelectorAll('.project-info h3, .desc, .summary')].some(el => {
-		const range = document.createRange();
-		range.selectNodeContents(el);
-		const text = range.getBoundingClientRect();
-		// only the part that is scrolled into view counts
-		const top = Math.max(text.top, view.top);
-		const bottom = Math.min(text.bottom, view.bottom);
-		if (!text.width || top >= bottom) return false;
-		
+	moon.classList.toggle('dim', textInFront(document.querySelector('.content'), '.project-info h3, .desc, .summary', text => {
 		const nearestX = Math.max(text.left, Math.min(x, text.right));
-		const nearestY = Math.max(top, Math.min(y, bottom));
+		const nearestY = Math.max(text.top, Math.min(y, text.bottom));
 		return Math.hypot(nearestX - x, nearestY - y) < radius;
-	});
+	}));
+}
+
+/* Same for the cloud on the about page */
+function dimCloud() {
+	const cloud = document.querySelector('.cloud-container');
+	const shape = cloud.querySelector('path').getBoundingClientRect();
+	// measure from where the cloud rests, not from wherever it is in its float
+	const float = new DOMMatrix(getComputedStyle(cloud).transform).m42;
 	
-	moon.classList.toggle('dim', covered);
+	cloud.classList.toggle('dim', textInFront(document.querySelector('.right-section.about'), 'h2, p, .skill-tag', text =>
+		text.left < shape.right && text.right > shape.left && text.top < shape.bottom - float && text.bottom > shape.top - float
+	));
 }
 
 function createStars() {
@@ -220,10 +235,13 @@ document.addEventListener('DOMContentLoaded', () => {
 		});
 	});
 	
-	// keep the moon readable behind text as things move
-	document.querySelector('.content').addEventListener('scroll', dimMoon);
-	workSection.addEventListener('animationend', dimMoon);
-	window.addEventListener('resize', dimMoon);
+	// dim the moon and cloud behind text as things move
+	const dimBackground = () => { dimMoon(); dimCloud(); };
+	// capture also catches scrolling inside a section, not just the page
+	document.addEventListener('scroll', dimBackground, true);
+	workSection.addEventListener('animationend', dimBackground);
+	aboutSection.addEventListener('animationend', dimBackground);
+	window.addEventListener('resize', dimBackground);
 	
 	// default state
 	showHome();

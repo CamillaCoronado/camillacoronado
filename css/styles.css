@@ -82,7 +82,7 @@ a { cursor: pointer; }
 .links {
 	display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 6px;
 }
 
 .sun {
@@ -380,9 +380,14 @@ h1.work,
 
 .mobile-nav a {
 	color: white;
-	font-size: 36px;
+	font-size: 26px;
 	font-weight: 300;
 	text-decoration: none;
+}
+
+/* keeps the smaller links easy to tap */
+.mobile-nav .links a {
+	padding: 8px 0;
 }
 
 .menu-toggle:checked ~ .mobile-nav {
@@ -686,6 +691,7 @@ h1.work,
 	margin: 20px 0;
 	position: fixed;
 	top: 7em;
+	transition: opacity 0.4s ease;
 }
 
 .cloud {
@@ -693,11 +699,14 @@ h1.work,
 	height: auto;
 }
 
-/* on phones the cloud sits above the first line of text and scrolls away with the title */
+/* on phones the cloud starts above the first line of text and stays put while the text scrolls over it */
 @media (max-width: 814px) {
+	.right-section.about {
+		z-index: 11; /* in front of the cloud, which is in the left section */
+	}
+
 	.cloud-container {
 		--cloud: min(75vw, 300px);
-		position: absolute;
 		top: calc(214px - 0.47 * var(--cloud));
 		right: 0;
 		width: var(--cloud);
@@ -979,8 +988,9 @@ h1.work,
   transition: opacity 0.4s ease;
 }
 
-/* text is in front of it (see dimMoon in portfolio.js) */
-.moon.dim {
+/* text is in front of it (see dimMoon and dimCloud in portfolio.js) */
+.moon.dim,
+.cloud-container.dim {
   opacity: 0.25;
 }
 
