@@ -914,11 +914,8 @@ h1.work,
 	box-shadow: 0 8px 24px rgba(0,0,0,0.4);
 }
 
-@media (max-width: 768px) {
-	.portfolio-imgs.work {
-		flex-direction: column;
-	}
-	
+/* on tablets and phones the first image takes a full line and the rest share the next */
+@media (max-width: 1024px) {
 	.img-row {
 		flex-wrap: wrap;
 	}
@@ -937,17 +934,18 @@ h1.work,
 		flex-basis: 100%;
 	}
 
-	/* three phone screens are too small side by side, so they swipe instead */
-	.img-row.phones {
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		scroll-snap-type: x proximity;
-		padding-bottom: 12px;
+	.img-stack {
+		flex-direction: row;
 	}
 
-	.portfolio-imgs.rows .phones figure {
-		flex: 0 0 62%;
-		scroll-snap-align: start;
+	.portfolio-imgs.rows .img-stack figure {
+		flex-basis: 0;
+	}
+}
+
+@media (max-width: 768px) {
+	.portfolio-imgs.work {
+		flex-direction: column;
 	}
 
 	/* five project buttons have to fit across a phone */
@@ -959,14 +957,6 @@ h1.work,
 		width: 50px;
 		height: 50px;
 		padding: 0;
-	}
-
-	.img-stack {
-		flex-direction: row;
-	}
-
-	.portfolio-imgs.rows .img-stack figure {
-		flex-basis: 0;
 	}
 }
 
