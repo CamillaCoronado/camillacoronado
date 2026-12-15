@@ -927,6 +927,29 @@ h1.work,
 	box-shadow: 0 8px 24px rgba(0,0,0,0.4);
 }
 
+/* tiktok embeds of shelter dogs, three portrait players across */
+.img-row.videos figure {
+	flex-grow: 1;
+}
+
+.img-row.videos iframe {
+	display: block;
+	width: 100%;
+	aspect-ratio: 9 / 16;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+	background: #000;
+}
+
+@media (max-width: 768px) {
+	.portfolio-imgs.rows .img-row.videos figure {
+		flex-basis: 100%;
+		max-width: 340px;
+		margin: 0 auto;
+	}
+}
+
 /* on tablets and phones the first image takes a full line and the rest share the next */
 @media (max-width: 1024px) {
 	.img-row {
